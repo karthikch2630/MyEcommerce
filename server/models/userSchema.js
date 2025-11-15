@@ -1,8 +1,8 @@
-
 import mongoose from "mongoose";
 import validator from "validator";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import crypto from "crypto";
 
 const userSchema = new mongoose.Schema(
   {
@@ -37,10 +37,12 @@ const userSchema = new mongoose.Schema(
       enum: ["user", "admin"],
       default: "user",
     },
-    
+
     isVerified: { type: Boolean, default: false },
-    verificationPIN: { type: String, select: false },
-    pinExpires: { type: Date, select: false },
+
+    // 🔹 Email verification fields
+    verificationPIN: { type: String, select: false }, // 6-digit hashed PIN
+    pinExpires: { type: Date, select: false }, // PIN expiry time
 
     // 🔹 Google Auth Fields
     googleId: { type: String, unique: true, sparse: true },
@@ -73,4 +75,18 @@ userSchema.methods.comparePassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
 
-export default mongoose.model("User", userSchema);  
+// Generating Password Reset Token
+userSchema.methods.generateResetPasswordToken = function () {
+  const resetToken = crypto.randomBytes(20).toString("hex");
+
+  this.resetPasswordToken = crypto
+    .createHash("sha256")
+    .update(resetToken)
+    .digest("hex");
+
+  this.resetPasswordExpire = Date.now() + 15 * 60 * 1000; // 15 minutes
+
+  return resetToken;
+};
+
+export default mongoose.model("User", userSchema);

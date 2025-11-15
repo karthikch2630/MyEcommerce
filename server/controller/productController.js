@@ -4,6 +4,7 @@ import handleAsyncError from "../middleware/handleAsyncError.js";
 import APIFunctionality from "../utils/apiFunctionality.js";
 import mongoose from "mongoose";
 
+
 // Create Product
 export const createProduct = handleAsyncError(async (req, res, next) => {
   req.body.user = req.user.id; // Attach user ID to product
@@ -122,3 +123,22 @@ export const deleteProduct = handleAsyncError(async (req, res, next) => {
     product,
   });
 });
+
+
+// Admin - Get all products (with user details)
+export const adminGetAllProducts = handleAsyncError(async (req, res, next) => {
+  const products = await Product.find().populate("user", "name email");
+  res.status(200).json({
+    success: true,
+    message: "Admin Products fetched successfully",
+    products,
+  });
+});
+
+//update stock
+export const updateStock = async (id, quantity) => {
+  const product = await Product.findById(id);
+  if(!product) return next(new HandleError("Product not found", 404));
+  product.stock -= quantity;
+  await product.save({ validateBeforeSave: false });
+};
