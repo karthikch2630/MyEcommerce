@@ -5,11 +5,13 @@ export type Product = {
   _id: string;
   name: string;
   price: number;
-  ratings: number;
   images: ImageItem[];
+  ratings: number;
   category: string;
   description?: string;
-  // other optional product fields
+
+  stock?: number;        // NEW
+  salePrice?: number;    // NEW (optional – auto generated)
 };
 
 export type ProductFAQ = {
@@ -23,3 +25,9 @@ export type ProductReview = {
   comment: string;
   date: string; // ISO or readable string
 };
+
+
+export interface CartItem {
+  product: Product;
+  quantity: number;
+}

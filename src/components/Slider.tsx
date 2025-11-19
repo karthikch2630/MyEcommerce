@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Variants } from "framer-motion";
+
 interface Slide {
   id: number;
   image: string;
@@ -39,9 +40,13 @@ const Slider: React.FC = () => {
 
   return (
     <div className="w-full">
-      {/* MOBILE LAYOUT */}
+
+      {/* --------------------------------------- */}
+      {/*              MOBILE LAYOUT             */}
+      {/* --------------------------------------- */}
       <div className="flex flex-col md:hidden gap-4">
         <div className="relative w-full h-[50vh] overflow-hidden bg-gray-100 rounded-2xl shadow-lg">
+
           <AnimatePresence>
             {slides.map(
               (slide, index) =>
@@ -53,20 +58,21 @@ const Slider: React.FC = () => {
                     exit="exit"
                     variants={imageVariants}
                     transition={{ duration: 0.8 }}
-                    className="absolute top-0 left-0 w-full h-full overflow-hidden rounded-2xl"
+                    className="absolute top-0 left-0 w-full h-full overflow-hidden rounded-2xl pointer-events-none"
                   >
                     <img
                       src={slide.image}
                       alt={`Slide ${slide.id}`}
-                      className="w-full h-full object-cover rounded-2xl"
+                      className="w-full h-full object-cover rounded-2xl pointer-events-none"
                     />
+
                     <motion.div
-                      className="absolute bottom-6 left-1/2 transform -translate-x-1/2"
+                      className="absolute bottom-6 left-1/2 transform -translate-x-1/2 pointer-events-auto"
                       initial="hidden"
                       animate="visible"
                       variants={buttonVariants}
                     >
-                      <button className="px-4 py-2 bg-red-600 text-white font-semibold rounded-full shadow-lg hover:bg-red-700 transition-all">
+                      <button className="px-4 py-2 bg-red-600 text-white font-semibold rounded-full shadow-lg hover:bg-red-700 transition-all cursor-pointer">
                         {slide.buttonText}
                       </button>
                     </motion.div>
@@ -74,6 +80,7 @@ const Slider: React.FC = () => {
                 )
             )}
           </AnimatePresence>
+
         </div>
 
         {/* Gradient Cards */}
@@ -104,9 +111,12 @@ const Slider: React.FC = () => {
         </div>
       </div>
 
-      {/* DESKTOP/TABLET LAYOUT */}
+      {/* --------------------------------------- */}
+      {/*        DESKTOP / TABLET LAYOUT          */}
+      {/* --------------------------------------- */}
       <div className="hidden md:flex flex-col md:flex-row gap-4 h-[70vh]">
         <div className="relative w-full md:w-3/4 h-[60vh] md:h-full overflow-hidden bg-gray-100 rounded-2xl shadow-lg">
+
           <AnimatePresence>
             {slides.map(
               (slide, index) =>
@@ -118,20 +128,21 @@ const Slider: React.FC = () => {
                     exit="exit"
                     variants={imageVariants}
                     transition={{ duration: 0.8 }}
-                    className="absolute top-0 left-0 w-full h-full overflow-hidden rounded-2xl"
+                    className="absolute top-0 left-0 w-full h-full overflow-hidden rounded-2xl pointer-events-none"
                   >
                     <img
                       src={slide.image}
                       alt={`Slide ${slide.id}`}
-                      className="w-full h-full object-cover rounded-2xl"
+                      className="w-full h-full object-cover rounded-2xl pointer-events-none"
                     />
+
                     <motion.div
-                      className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+                      className="absolute bottom-8 left-1/2 transform -translate-x-1/2 pointer-events-auto"
                       initial="hidden"
                       animate="visible"
                       variants={buttonVariants}
                     >
-                      <button className="px-6 py-2 md:px-8 md:py-3 bg-red-600 text-white font-semibold rounded-full shadow-lg hover:bg-red-700 transition-all">
+                      <button className="px-6 py-2 md:px-8 md:py-3 bg-red-600 text-white font-semibold rounded-full shadow-lg hover:bg-red-700 transition-all cursor-pointer">
                         {slide.buttonText}
                       </button>
                     </motion.div>
@@ -139,6 +150,7 @@ const Slider: React.FC = () => {
                 )
             )}
           </AnimatePresence>
+
         </div>
 
         <div className="flex flex-col justify-between w-full md:w-1/4 h-[40vh] md:h-full gap-4">

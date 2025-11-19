@@ -23,13 +23,19 @@ const userSchema = new mongoose.Schema(
 
     password: {
       type: String,
-      minLength: [8, "Password must be at least 8 characters long"],
+      minLength: [8, "Password must be at least 8 characters"],
       select: false,
     },
 
     avatar: {
-      public_id: { type: String },
-      url: { type: String },
+      public_id: {
+        type: String,
+        default: "default_avatar",
+      },
+      url: {
+        type: String,
+        default: "https://i.ibb.co/YW4KHRz/default-user-image.png",
+      },
     },
 
     role: {
@@ -40,51 +46,57 @@ const userSchema = new mongoose.Schema(
 
     isVerified: { type: Boolean, default: false },
 
-    // 🔹 Email verification fields
-    verificationPIN: { type: String, select: false }, // 6-digit hashed PIN
-    pinExpires: { type: Date, select: false }, // PIN expiry time
+    verificationPIN: { type: String, select: false },
+    pinExpires: { type: Date, select: false },
 
-    // 🔹 Google Auth Fields
     googleId: { type: String, unique: true, sparse: true },
     isGoogleAccount: { type: Boolean, default: false },
 
-    createdAt: { type: Date, default: Date.now },
     resetPasswordToken: String,
     resetPasswordExpire: Date,
   },
   { timestamps: true }
 );
 
-//password Hashing
+// ---------------------------------------------
+// 🔐 Password hashing
+// ---------------------------------------------
 userSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) {
-    next();
-  }
+  if (!this.isModified("password")) return next();
   this.password = await bcrypt.hash(this.password, 10);
 });
 
-//jwt token
+// ---------------------------------------------
+// 🔐 Generate JWT Token
+// ---------------------------------------------
 userSchema.methods.getJWTToken = function () {
   return jwt.sign({ id: this._id }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRE,
   });
 };
 
-//compare password
+// ---------------------------------------------
+// 🔐 Compare password
+// ---------------------------------------------
 userSchema.methods.comparePassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
 
-// Generating Password Reset Token
+// ---------------------------------------------
+// 🔐 Generate Reset Password Token (FIX ADDED)
+// ---------------------------------------------
 userSchema.methods.generateResetPasswordToken = function () {
+  // Generate raw token
   const resetToken = crypto.randomBytes(20).toString("hex");
 
+  // Hash token and save to DB
   this.resetPasswordToken = crypto
     .createHash("sha256")
     .update(resetToken)
     .digest("hex");
 
-  this.resetPasswordExpire = Date.now() + 15 * 60 * 1000; // 15 minutes
+  // Expire in 15 minutes
+  this.resetPasswordExpire = Date.now() + 15 * 60 * 1000;
 
   return resetToken;
 };

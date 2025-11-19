@@ -7,7 +7,7 @@ const envelopeProducts: Product[] = [
     price: 199,
     ratings: 4.8,
     images: [{ url: "/Best-Sellers/envelope4.webp" },{ url: "/Best-Sellers/envelope4.webp" },{ url: "/Best-Sellers/envelope4.webp" }],
-    category: "Luxury",
+    category: "envelopes",
   },
   {
     _id: "2",
@@ -15,7 +15,7 @@ const envelopeProducts: Product[] = [
     price: 179,
     ratings: 4.6,
     images: [{ url: "/Best-Sellers/envelope3.webp" }],
-    category: "Premium",
+    category: "envelopes",
   },
   {
     _id: "3",
@@ -23,7 +23,7 @@ const envelopeProducts: Product[] = [
     price: 129,
     ratings: 4.9,
     images: [{ url: "/Best-Sellers/envelope12.webp" }],
-    category: "Kids",
+    category: "envelopes",
   },
   {
     _id: "4",
@@ -31,7 +31,7 @@ const envelopeProducts: Product[] = [
     price: 299,
     ratings: 4.7,
     images: [{ url: "/Best-Sellers/envelope8.webp" }],
-    category: "Handmade",
+    category: "envelopes",
   },
   {
     _id: "5",
@@ -39,7 +39,7 @@ const envelopeProducts: Product[] = [
     price: 159,
     ratings: 4.5,
     images: [{ url: "/Best-Sellers/envelope6.webp" }],
-    category: "Premium",
+    category: "envelopes",
   },
   {
     _id: "6",
@@ -47,7 +47,7 @@ const envelopeProducts: Product[] = [
     price: 229,
     ratings: 4.8,
     images: [{ url: "/Best-Sellers/envelope7.webp" }],
-    category: "Luxury",
+    category: "envelopes",
   },
   {
     _id: "7",
@@ -55,7 +55,7 @@ const envelopeProducts: Product[] = [
     price: 219,
     ratings: 4.7,
     images: [{ url: "/Best-Sellers/envelope9.webp" }],
-    category: "Premium",
+    category: "envelopes",
   },
   {
     _id: "8",
@@ -63,7 +63,7 @@ const envelopeProducts: Product[] = [
     price: 129,
     ratings: 4.4,
     images: [{ url: "/Best-Sellers/envelope12.webp" }],
-    category: "Eco",
+    category: "envelopes",
   },
   {
     _id: "9",
@@ -71,7 +71,7 @@ const envelopeProducts: Product[] = [
     price: 349,
     ratings: 4.9,
     images: [{ url: "/Best-Sellers/envelope10.webp" }],
-    category: "Luxury",
+    category: "envelopes",
   },
   {
     _id: "10",
@@ -79,7 +79,7 @@ const envelopeProducts: Product[] = [
     price: 149,
     ratings: 4.3,
     images: [{ url: "/Best-Sellers/envelope1.jpg" }],
-    category: "Premium",
+    category: "envelopes",
   },
   {
     _id: "11",
@@ -87,7 +87,7 @@ const envelopeProducts: Product[] = [
     price: 249,
     ratings: 4.6,
     images: [{ url: "/Best-Sellers/envelope5.webp" }],
-    category: "Colorful",
+    category: "envelopes",
   },
   {
     _id: "12",
@@ -95,7 +95,7 @@ const envelopeProducts: Product[] = [
     price: 259,
     ratings: 4.8,
     images: [{ url: "/Best-Sellers/envelope11.webp" }],
-    category: "Wedding",
+    category: "envelopes",
   },
 ];
 
