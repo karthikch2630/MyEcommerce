@@ -1,19 +1,45 @@
-@import "tailwindcss";
+/* Tailwind v4 full layer imports */
+@import "tailwindcss" layer(base);
+@import "tailwindcss/utilities" layer(utilities);
+@import "tailwindcss/variants" layer(variants);
 
+/* animation */
 @keyframes slideIn {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
 }
+.animate-slideIn { animation: slideIn 0.3s ease-out forwards; }
 
-.animate-slideIn {
-  animation: slideIn 0.3s ease-out forwards;
+/* fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
+.animate-fadeIn { animation: fadeIn 0.15s ease-out; }
 
 header, .header-dropdown {
-  position: relative;
   z-index: 9999 !important;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dark class support */
+@layer base {
+  :root { color-scheme: light; }
+  .dark { color-scheme: dark; }
+}
+
+.dashboard-bg {
+  background-color: #fafafa;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(0,0,0,0.06) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.dark .dashboard-bg {
+  background-color: #050505;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 0);
 }
